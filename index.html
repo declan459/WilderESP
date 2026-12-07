@@ -76,6 +76,8 @@ th{color:var(--muted);font-weight:600}
 .btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
 .addr{display:block;margin-top:14px;font:.85rem/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;user-select:all}
 #copied{color:var(--done);font-size:.9rem;margin-left:4px;align-self:center}
+.lbl{display:block;margin:16px 0 0;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.lbl + .addr{margin-top:6px}
 footer{margin-top:48px;color:var(--muted);font-size:.9rem}
 </style>
 </head>
@@ -122,12 +124,13 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem}
 
 <section class="support" id="support">
   <h2>Support the project</h2>
-  <p>WilderESP is free and open source. If you’d like to help with parts and testing costs, you can send Bitcoin. It’s voluntary, and it doesn’t buy features or support.</p>
+  <p>WilderESP is free and open source. If you’d like to help with parts and testing costs, you can send Bitcoin (BTC). It’s voluntary, and it doesn’t buy features or support.</p>
   <div class="btns">
     <a class="btn" href="bitcoin:bc1q9e46xrrehh94eft8l6zgdyfqfqpahcylafju0s?label=WilderESP">Support WilderESP</a>
     <button class="btn alt" id="copy" type="button">Copy address</button>
     <span id="copied" role="status"></span>
   </div>
+  <span class="lbl">Bitcoin (BTC) address</span>
   <code class="addr" id="addr">bc1q9e46xrrehh94eft8l6zgdyfqfqpahcylafju0s</code>
 </section>
 
