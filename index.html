@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WilderESP: build progress</title>
+<meta name="claude:search" content="Progress page for WilderESP, an open-source ESP32 and LoRa long-range text messenger for areas without mobile coverage. Shows a trail-style timeline of build stages, the hardware on order, and a clear work-in-progress warning. Styled like a field notebook with hazard-tape banner; similar to a Meshtastic project log.">
 <style>
 :root{
   --bg:#eef2ee; --surface:#ffffff; --ink:#16241c; --muted:#4f6357; --line:#c5d1c8;
@@ -75,7 +76,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem}
 <div class="wrap">
 <header>
   <h1>WilderESP</h1>
-  <p class="lede">A free, open-source wilderness help and communication device built on the ESP32. It’s meant to send short messages and help requests where there’s no mobile coverage.</p>
+  <p class="lede">A free, open-source long-range messaging device built on the ESP32. It’s meant to send short text messages and share your location where there’s no mobile coverage.</p>
   <div class="meter">
     <b>Where things stand: 2 of 10 stages done, 1 under way</b>
     <div class="bar" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -90,8 +91,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem}
   <li class="now"><h3>Get the hardware <span class="tag">In progress</span></h3><p>Boards chosen and being ordered. Waiting on delivery.</p></li>
   <li><h3>First range tests <span class="tag">Next</span></h3><p>Flash Meshtastic on the boards to measure real-world range before writing custom firmware.</p></li>
   <li><h3>GPS location sharing <span class="tag">Planned</span></h3><p>Send position along with messages.</p></li>
-  <li><h3>SOS button and alert <span class="tag">Planned</span></h3><p>One-press help request with LED and buzzer feedback.</p></li>
   <li><h3>Custom firmware <span class="tag">Planned</span></h3><p>Message sending and receiving, built for this device.</p></li>
+  <li><h3>Mobile SMS (optional) <span class="tag">Planned</span></h3><p>A cellular modem option so the device can send ordinary SMS texts when it has coverage. Messages between WilderESP devices always go over the radio.</p></li>
   <li><h3>Battery and power <span class="tag">Planned</span></h3><p>Portable, long-lasting power management.</p></li>
   <li><h3>Waterproof enclosure <span class="tag">Planned</span></h3><p>A case that survives the outdoors.</p></li>
   <li><h3>Field testing <span class="tag">Planned</span></h3><p>Open ground, hills and bush, with different antennas and heights.</p></li>
@@ -109,7 +110,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem}
 </table>
 </div>
 
-<div class="note"><p><strong>Not a rescue device.</strong> WilderESP only reaches other devices within radio range. It can’t contact emergency services on its own, and it isn’t a substitute for a personal locator beacon or satellite messenger.</p></div>
+<div class="note"><p><strong>Not a rescue device.</strong> WilderESP is a messenger, not an emergency system. It only reaches other devices within radio range, can’t contact emergency services, and isn’t a substitute for a personal locator beacon or satellite messenger.</p></div>
 
 <footer>WilderESP is open source and contributions are welcome once the project is further along.</footer>
 </div>
