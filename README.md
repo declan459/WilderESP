@@ -83,6 +83,16 @@ A progress page with the same roadmap is also published separately.
 
 Contributions and suggestions are welcome, whether you're into embedded development, electronics, radio, or hardware design. Feel free to open an issue or submit a pull request.
 
+## ❤️ Support the Project
+
+WilderESP is free and open source. If you'd like to help with parts and testing costs, you can send Bitcoin. It's voluntary and doesn't buy features or support.
+
+[**Support WilderESP**](bitcoin:bc1q9e46xrrehh94eft8l6zgdyfqfqpahcylafju0s?label=WilderESP)
+
+```
+bc1q9e46xrrehh94eft8l6zgdyfqfqpahcylafju0s
+```
+
 ## 📄 License
 
 A license has not been chosen yet. Until one is added, the code is not licensed for reuse. Candidates: MIT or Apache-2.0 for software, and CERN-OHL for hardware designs.
