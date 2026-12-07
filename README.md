@@ -85,9 +85,11 @@ Contributions and suggestions are welcome, whether you're into embedded developm
 
 ## ❤️ Support the Project
 
-WilderESP is free and open source. If you'd like to help with parts and testing costs, you can send Bitcoin. It's voluntary and doesn't buy features or support.
+WilderESP is free and open source. If you'd like to help with parts and testing costs, you can send Bitcoin (BTC). It's voluntary and doesn't buy features or support.
 
 [**Support WilderESP**](bitcoin:bc1q9e46xrrehh94eft8l6zgdyfqfqpahcylafju0s?label=WilderESP)
+
+**Bitcoin (BTC) address:**
 
 ```
 bc1q9e46xrrehh94eft8l6zgdyfqfqpahcylafju0s
