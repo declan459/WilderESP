@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WilderESP: build progress</title>
+<style>
+:root{
+  --bg:#eef2ee; --surface:#ffffff; --ink:#16241c; --muted:#4f6357; --line:#c5d1c8;
+  --pine:#1f4d38; --warn:#e8590c; --warn-ink:#1a1008; --done:#2f7d54; --ahead:#9aa89f;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a15; --surface:#16251d; --ink:#e6efe8; --muted:#9db0a3; --line:#2c4034;
+    --pine:#7fcf9f; --warn:#ff8a3d; --warn-ink:#1a1008; --done:#5fc58a; --ahead:#5b6e62;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a15; --surface:#16251d; --ink:#e6efe8; --muted:#9db0a3; --line:#2c4034;
+  --pine:#7fcf9f; --warn:#ff8a3d; --warn-ink:#1a1008; --done:#5fc58a; --ahead:#5b6e62;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+.tape{
+  background:repeating-linear-gradient(-45deg,var(--warn) 0 14px,#111 14px 28px);
+  padding:6px 0;
+}
+.tape p{
+  margin:0;text-align:center;background:var(--warn);color:var(--warn-ink);
+  font-weight:700;padding:10px 16px;font-size:.95rem;
+}
+header{padding:48px 0 8px}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+.lede{color:var(--muted);margin:0;max-width:56ch}
+h2{font-size:1.35rem;margin:48px 0 14px;letter-spacing:-.01em}
+.meter{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.meter b{font-size:1.05rem}
+.bar{display:flex;gap:4px;margin-top:10px}
+.bar i{flex:1;height:10px;border-radius:2px;background:var(--ahead);opacity:.45}
+.bar i.d{background:var(--done);opacity:1}
+.bar i.c{background:var(--warn);opacity:1}
+.meter small{display:block;color:var(--muted);margin-top:8px}
+.trail{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+.trail::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;border-left:2px dashed var(--line)}
+.trail li{position:relative;padding:0 0 22px 14px}
+.trail li::before{
+  content:"";position:absolute;left:-26px;top:5px;width:18px;height:18px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--ahead);
+}
+.trail li.done::before{background:var(--done);border-color:var(--done)}
+.trail li.now::before{background:var(--warn);border-color:var(--warn);box-shadow:0 0 0 5px color-mix(in srgb,var(--warn) 25%,transparent)}
+.trail h3{margin:0;font-size:1.05rem}
+.trail p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:99px;margin-left:8px;vertical-align:2px}
+.done .tag{background:color-mix(in srgb,var(--done) 22%,transparent);color:var(--done)}
+.now .tag{background:var(--warn);color:var(--warn-ink)}
+li:not(.done):not(.now) .tag{background:color-mix(in srgb,var(--ahead) 25%,transparent);color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.95rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:600}
+.note{border-left:4px solid var(--warn);background:var(--surface);padding:14px 18px;border-radius:0 10px 10px 0;margin-top:48px}
+.note p{margin:0}
+footer{margin-top:48px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="tape"><p>Work in progress: this project is still being built and nothing here is finished or tested.</p></div>
+<div class="wrap">
+<header>
+  <h1>WilderESP</h1>
+  <p class="lede">A free, open-source wilderness help and communication device built on the ESP32. It’s meant to send short messages and help requests where there’s no mobile coverage.</p>
+  <div class="meter">
+    <b>Where things stand: 2 of 10 stages done, 1 under way</b>
+    <div class="bar" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <small>Updated December 2026. Stages and plans may change as testing teaches us things.</small>
+  </div>
+</header>
+
+<h2>The trail so far</h2>
+<ol class="trail">
+  <li class="done"><h3>Concept and README <span class="tag">Done</span></h3><p>Project goals, scope and a first public README.</p></li>
+  <li class="done"><h3>Choose the radio <span class="tag">Done</span></h3><p>LoRa on the 915 MHz band picked for long-range, low-power messaging.</p></li>
+  <li class="now"><h3>Get the hardware <span class="tag">In progress</span></h3><p>Boards chosen and being ordered. Waiting on delivery.</p></li>
+  <li><h3>First range tests <span class="tag">Next</span></h3><p>Flash Meshtastic on the boards to measure real-world range before writing custom firmware.</p></li>
+  <li><h3>GPS location sharing <span class="tag">Planned</span></h3><p>Send position along with messages.</p></li>
+  <li><h3>SOS button and alert <span class="tag">Planned</span></h3><p>One-press help request with LED and buzzer feedback.</p></li>
+  <li><h3>Custom firmware <span class="tag">Planned</span></h3><p>Message sending and receiving, built for this device.</p></li>
+  <li><h3>Battery and power <span class="tag">Planned</span></h3><p>Portable, long-lasting power management.</p></li>
+  <li><h3>Waterproof enclosure <span class="tag">Planned</span></h3><p>A case that survives the outdoors.</p></li>
+  <li><h3>Field testing <span class="tag">Planned</span></h3><p>Open ground, hills and bush, with different antennas and heights.</p></li>
+</ol>
+
+<h2>Hardware on order</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>Part</th><th>Details</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td>LilyGO T-Beam</td><td>ESP32, SX1262 LoRa, 915 MHz, GPS module, SMA antenna</td><td>The carried device with location</td></tr>
+    <tr><td>Heltec WiFi LoRa 32 V3 (×2)</td><td>ESP32-S3, SX1262 LoRa, 915 MHz, OLED</td><td>Second and third nodes for link testing</td></tr>
+    <tr><td>18650 battery</td><td>Protected cell for the T-Beam</td><td>Still deciding on size and fit</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note"><p><strong>Not a rescue device.</strong> WilderESP only reaches other devices within radio range. It can’t contact emergency services on its own, and it isn’t a substitute for a personal locator beacon or satellite messenger.</p></div>
+
+<footer>WilderESP is open source and contributions are welcome once the project is further along.</footer>
+</div>
+</body>
+</html>
