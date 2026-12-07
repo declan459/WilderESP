@@ -93,7 +93,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem}
     <small>Updated December 2026. Stages and plans may change as testing teaches us things.</small>
   </div>
 </header>
-
+ 
 <h2>The trail so far</h2>
 <ol class="trail">
   <li class="done"><h3>Concept and README <span class="tag">Done</span></h3><p>Project goals, scope and a first public README.</p></li>
@@ -107,7 +107,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem}
   <li><h3>Waterproof enclosure <span class="tag">Planned</span></h3><p>A case that survives the outdoors.</p></li>
   <li><h3>Field testing <span class="tag">Planned</span></h3><p>Open ground, hills and bush, with different antennas and heights.</p></li>
 </ol>
-
+ 
 <h2>Hardware on order</h2>
 <div class="scroll">
 <table>
@@ -119,35 +119,42 @@ footer{margin-top:48px;color:var(--muted);font-size:.9rem}
   </tbody>
 </table>
 </div>
-
+ 
 <div class="note"><p><strong>Not a rescue device.</strong> WilderESP is a messenger, not an emergency system. It only reaches other devices within radio range, can’t contact emergency services, and isn’t a substitute for a personal locator beacon or satellite messenger.</p></div>
-
+ 
 <section class="support" id="support">
   <h2>Support the project</h2>
-  <p>WilderESP is free and open source. If you’d like to help with parts and testing costs, you can send Bitcoin (BTC). It’s voluntary, and it doesn’t buy features or support.</p>
+  <p>WilderESP is free and open source. If you’d like to help with parts and testing costs, you can send Bitcoin (BTC) or Monero (XMR). It’s voluntary, and it doesn’t buy features or support.</p>
   <div class="btns">
     <a class="btn" href="bitcoin:bc1q9e46xrrehh94eft8l6zgdyfqfqpahcylafju0s?label=WilderESP">Support WilderESP</a>
-    <button class="btn alt" id="copy" type="button">Copy address</button>
+    <button class="btn alt" id="copy" type="button">Copy BTC address</button>
+    <button class="btn alt" id="copyxmr" type="button">Copy XMR address</button>
     <span id="copied" role="status"></span>
   </div>
   <span class="lbl">Bitcoin (BTC) address</span>
   <code class="addr" id="addr">bc1q9e46xrrehh94eft8l6zgdyfqfqpahcylafju0s</code>
+  <span class="lbl">Monero (XMR) address</span>
+  <code class="addr" id="xmr">884Gbgsx6uy6dqFh1AjKupfeFzcqqDX4SBAYZuHPP49JVVcT6sg4x779SUxu5pn6Ey8tVD2BNyiJs6pzzCGuoo3GKdQqUoB</code>
 </section>
-
+ 
 <footer>WilderESP is open source and contributions are welcome once the project is further along.</footer>
 </div>
 <script>
 (function(){
-  var b=document.getElementById('copy'),a=document.getElementById('addr'),m=document.getElementById('copied');
+  var m=document.getElementById('copied');
   function done(t){m.textContent=t;setTimeout(function(){m.textContent=''},2500)}
-  function fallback(){
+  function fallback(a){
     try{var r=document.createRange();r.selectNodeContents(a);var s=getSelection();s.removeAllRanges();s.addRange(r);
       done(document.execCommand('copy')?'Copied':'Press copy on the selected address')}catch(e){done('Select the address and copy it')}
   }
-  b.addEventListener('click',function(){
-    try{navigator.clipboard.writeText(a.textContent).then(function(){done('Copied')},fallback)}catch(e){fallback()}
+  [['copy','addr'],['copyxmr','xmr']].forEach(function(p){
+    document.getElementById(p[0]).addEventListener('click',function(){
+      var a=document.getElementById(p[1]);
+      try{navigator.clipboard.writeText(a.textContent).then(function(){done('Copied')},function(){fallback(a)})}catch(e){fallback(a)}
+    });
   });
 })();
 </script>
 </body>
 </html>
+ 
