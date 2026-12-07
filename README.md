@@ -1,5 +1,3 @@
-# 🌲 WilderESP
-
 <p align="center">
   <img src="stuff/WilderESP logo.svg" alt="WilderESP Logo" width="220">
 </p>
