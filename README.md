@@ -1,7 +1,7 @@
 # 🌲 WilderESP
 
 <p align="center">
-  <img src="assets/logo.png" alt="WilderESP Logo" width="220">
+  <img src="stuff/WilderESP logo.svg" alt="WilderESP Logo" width="220">
 </p>
 
 <h3 align="center">A Free & Open-Source Wilderness Help and Communication Device</h3>
